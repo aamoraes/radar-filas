@@ -1,0 +1,25 @@
+name: Disponibilidade dos pedidos (Nuitée)
+on:
+  push:
+    paths: [ "pedidos/pedidos.json" ]
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: disp
+jobs:
+  disp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir datas pedidas
+        env: { NUITEE_KEY: "${{ secrets.NUITEE_KEY }}" }
+        run: |
+          test -n "$NUITEE_KEY" || { echo "Falta o secret NUITEE_KEY"; exit 1; }
+          python3 -I nuitee_disp.py pedidos/pedidos.json disp
+      - name: Salvar
+        env: { ROBO: Disponibilidade }
+        run: ./salvar.sh disp

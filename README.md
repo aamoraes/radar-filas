@@ -1,7 +1,13 @@
 # radar-filas
 
-Histórico de espera das atrações dos parques de Orlando usado pelo Radar Orlando.
+Robôs gratuitos do Radar Orlando (GitHub Actions). O site recebe estes dados uma vez por dia, pela tarefa "Radar: dados do GitHub para o site".
 
-- A cada 30 minutos, das 7h às 23h de Orlando, o GitHub Actions lê as esperas ao vivo e soma no balde da hora (`dados/espera.json`).
-- Formato: `parques.<parque>.<atração>.s` (soma dos minutos) e `.c` (número de leituras), por hora, das 07h às 23h.
-- Dados ao vivo: Powered by [Queue-Times.com](https://queue-times.com/).
+| Robô | Quando | Arquivo |
+|---|---|---|
+| Filas por horário | a cada 5 min, 7h–23h de Orlando | `dados/espera.json` |
+| Hotéis e casas (Nuitée) | todo dia | `nt/hs.json`, `nt/hoteis/*.jpg` |
+| Disponibilidade das datas pedidas pelos clientes | quando chegam pedidos e a cada 6 h | `disp/*.json` (pedidos em `pedidos/pedidos.json`) |
+| Conferência de links e ofertas vencidas | todo dia, depois do backup | `relatorios/links.json` |
+| Backup do site | todo dia (pela tarefa do Claude) | `site/index.html`, `site/dados.json` |
+
+A chave da Nuitée fica só no secret `NUITEE_KEY` do repositório. Esperas ao vivo: Powered by [Queue-Times.com](https://queue-times.com/).
