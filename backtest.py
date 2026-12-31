@@ -47,7 +47,7 @@ def feats(v, t):
     return [m3 * 4, m12, m36, dd, vol]
 
 
-NOMES = ['momento de 3 meses (anualizado)', 'variação de 12 meses', 'tendência de 3 anos (ao ano)', 'distância do pico de 3 anos', 'volatilidade']
+NOMES = ['momento de 3 meses (anualizado)', 'variação de 12 meses', 'tendência de 3 anos (ao ano)', 'distância do pico de 3 anos', 'volatilidade', 'variação mediana do estado em 12 meses', 'parcela de cidades da Flórida em queda']
 
 
 def logit_fit(X, y, it=300, lr=0.5, l2=1e-3):
@@ -91,13 +91,20 @@ def main():
     S = series()
     meses = [d for d, _ in next(iter(S.values()))]
     obs = []  # (ano, cidade, x, y)
-    for c, s in S.items():
-        v = [x for _, x in s]
+    # sinais do estado inteiro em cada mês (quedas costumam ser sistêmicas)
+    V = {c: [x for _, x in s] for c, s in S.items()}
+    est = {}
+    for t in range(12, len(meses)):
+        m12 = sorted(v[t] / v[t - 12] - 1 for v in V.values() if v[t] and v[t - 12])
+        n3 = [1 if v[t] < v[t - 3] else 0 for v in V.values() if v[t] and v[t - 3]]
+        if m12 and n3:
+            est[t] = [m12[len(m12) // 2], sum(n3) / len(n3)]
+    for c, v in V.items():
         for t in range(36, len(v) - 12, 3):  # trimestral, para reduzir sobreposição
             f = feats(v, t)
-            if f is None or v[t + 12] is None:
+            if f is None or v[t + 12] is None or t not in est:
                 continue
-            obs.append((int(meses[t][:4]), c, f, 1 if v[t + 12] / v[t] - 1 < QUEDA else 0))
+            obs.append((int(meses[t][:4]), c, f + est[t], 1 if v[t + 12] / v[t] - 1 < QUEDA else 0))
     anos = sorted({o[0] for o in obs})
     oos_p, oos_y = [], []
     for A in anos:
@@ -131,7 +138,9 @@ def main():
         v = [x for _, x in s]
         t = max(i for i, x in enumerate(v) if x is not None)
         f = feats(v, t)
-        if f:
+        tt = max(k for k in est if k <= t) if est else None
+        if f and tt is not None:
+            f = f + est[tt]
             cid[alvo.get(c, c)] = {'p': round(pred(final, f), 3), 'mes': meses[t]}
     w = final['w']
     res = {'atualizado': str(datetime.date.today()), 'evento': 'valor típico cair mais de 5% nos 12 meses seguintes',
