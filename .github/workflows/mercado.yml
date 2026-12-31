@@ -16,7 +16,7 @@ jobs:
       - name: Baixar dados públicos
         run: mkdir -p mercado && python3 -I mercado.py mercado/mercado.json
       - name: Teste no passado (chance de queda em 12 meses)
-        run: python3 -m pip install --quiet numpy && python3 -I backtest.py mercado/mercado.json
+        run: python3 -m pip install --quiet --user numpy && python3 backtest.py mercado/mercado.json
       - name: Salvar
         env: { ROBO: Mercado }
         run: ./salvar.sh mercado
