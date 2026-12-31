@@ -30,142 +30,150 @@
   2025
  ],
  "taxa_base": 0.178,
- "brier": 0.1503,
+ "brier": 0.1434,
  "brier_base": 0.146,
- "habilidade": -0.029,
- "auc": 0.617,
+ "habilidade": 0.018,
+ "auc": 0.666,
  "calibracao": [
   {
    "de": 0,
    "ate": 0.05,
-   "prev": 0.022,
-   "real": 0.153,
-   "n": 13107
+   "prev": 0.019,
+   "real": 0.089,
+   "n": 20471
   },
   {
    "de": 0.05,
    "ate": 0.1,
-   "prev": 0.072,
-   "real": 0.039,
-   "n": 7219
+   "prev": 0.071,
+   "real": 0.084,
+   "n": 3048
   },
   {
    "de": 0.1,
    "ate": 0.2,
-   "prev": 0.142,
-   "real": 0.104,
-   "n": 6052
+   "prev": 0.144,
+   "real": 0.141,
+   "n": 3131
   },
   {
    "de": 0.2,
    "ate": 0.3,
-   "prev": 0.246,
-   "real": 0.176,
-   "n": 2729
+   "prev": 0.249,
+   "real": 0.237,
+   "n": 2096
   },
   {
    "de": 0.3,
    "ate": 0.5,
-   "prev": 0.392,
-   "real": 0.236,
-   "n": 3171
+   "prev": 0.397,
+   "real": 0.308,
+   "n": 3557
   },
   {
    "de": 0.5,
    "ate": 0.7,
-   "prev": 0.6,
-   "real": 0.374,
-   "n": 2371
+   "prev": 0.594,
+   "real": 0.471,
+   "n": 2877
   },
   {
    "de": 0.7,
    "ate": 1,
-   "prev": 0.855,
-   "real": 0.526,
-   "n": 3227
+   "prev": 0.838,
+   "real": 0.467,
+   "n": 2696
   }
  ],
  "pesos": [
   {
    "sinal": "momento de 3 meses (anualizado)",
-   "peso": -1.574
+   "peso": -0.744
   },
   {
    "sinal": "variação de 12 meses",
-   "peso": -0.859
+   "peso": -0.326
   },
   {
    "sinal": "tendência de 3 anos (ao ano)",
-   "peso": 1.737
+   "peso": 1.81
   },
   {
    "sinal": "distância do pico de 3 anos",
-   "peso": -1.454
+   "peso": -1.255
   },
   {
    "sinal": "volatilidade",
-   "peso": 0.08
+   "peso": 0.111
+  },
+  {
+   "sinal": "variação mediana do estado em 12 meses",
+   "peso": -0.586
+  },
+  {
+   "sinal": "parcela de cidades da Flórida em queda",
+   "peso": 1.167
   }
  ],
  "cidades": {
   "Orlando": {
-   "p": 0.053,
+   "p": 0.04,
    "mes": "2026-11"
   },
   "Kissimmee": {
-   "p": 0.076,
+   "p": 0.047,
    "mes": "2026-11"
   },
   "Davenport": {
-   "p": 0.082,
-   "mes": "2026-11"
-  },
-  "Clermont": {
-   "p": 0.055,
-   "mes": "2026-11"
-  },
-  "Winter Garden": {
-   "p": 0.042,
-   "mes": "2026-11"
-  },
-  "St. Cloud": {
-   "p": 0.087,
-   "mes": "2026-11"
-  },
-  "Lakeland": {
-   "p": 0.056,
-   "mes": "2026-11"
-  },
-  "Haines City": {
-   "p": 0.078,
-   "mes": "2026-11"
-  },
-  "Poinciana": {
-   "p": 0.108,
-   "mes": "2026-11"
-  },
-  "Windermere": {
-   "p": 0.035,
-   "mes": "2026-11"
-  },
-  "Winter Haven": {
-   "p": 0.066,
-   "mes": "2026-11"
-  },
-  "Sanford": {
-   "p": 0.069,
-   "mes": "2026-11"
-  },
-  "Ocoee": {
-   "p": 0.043,
-   "mes": "2026-11"
-  },
-  "Apopka": {
    "p": 0.048,
    "mes": "2026-11"
   },
+  "Clermont": {
+   "p": 0.041,
+   "mes": "2026-11"
+  },
+  "Winter Garden": {
+   "p": 0.036,
+   "mes": "2026-11"
+  },
+  "St. Cloud": {
+   "p": 0.05,
+   "mes": "2026-11"
+  },
+  "Lakeland": {
+   "p": 0.04,
+   "mes": "2026-11"
+  },
+  "Haines City": {
+   "p": 0.047,
+   "mes": "2026-11"
+  },
+  "Poinciana": {
+   "p": 0.056,
+   "mes": "2026-11"
+  },
+  "Windermere": {
+   "p": 0.034,
+   "mes": "2026-11"
+  },
+  "Winter Haven": {
+   "p": 0.044,
+   "mes": "2026-11"
+  },
+  "Sanford": {
+   "p": 0.046,
+   "mes": "2026-11"
+  },
+  "Ocoee": {
+   "p": 0.037,
+   "mes": "2026-11"
+  },
+  "Apopka": {
+   "p": 0.038,
+   "mes": "2026-11"
+  },
   "Groveland": {
-   "p": 0.073,
+   "p": 0.046,
    "mes": "2026-11"
   }
  }
