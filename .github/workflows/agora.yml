@@ -1,0 +1,21 @@
+name: Filas ao vivo (a cada 5 minutos)
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: agora
+  cancel-in-progress: true
+jobs:
+  agora:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Medir filas ao vivo
+        run: python3 -I agora.py dados/agora.json
+      - name: Salvar
+        env: { ROBO: Agora }
+        run: ./salvar.sh dados/agora.json
