@@ -1,0 +1,172 @@
+{
+ "atualizado": "2026-12-31",
+ "evento": "valor típico cair mais de 5% nos 12 meses seguintes",
+ "fonte": "Zillow ZHVI mensal, todas as cidades da Flórida",
+ "cidades_fl": 572,
+ "obs": 47059,
+ "teste_obs": 37876,
+ "periodo": [
+  "2003-03",
+  "2025-11"
+ ],
+ "anos_teste": [
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "taxa_base": 0.178,
+ "brier": 0.1503,
+ "brier_base": 0.146,
+ "habilidade": -0.029,
+ "auc": 0.617,
+ "calibracao": [
+  {
+   "de": 0,
+   "ate": 0.05,
+   "prev": 0.022,
+   "real": 0.153,
+   "n": 13107
+  },
+  {
+   "de": 0.05,
+   "ate": 0.1,
+   "prev": 0.072,
+   "real": 0.039,
+   "n": 7219
+  },
+  {
+   "de": 0.1,
+   "ate": 0.2,
+   "prev": 0.142,
+   "real": 0.104,
+   "n": 6052
+  },
+  {
+   "de": 0.2,
+   "ate": 0.3,
+   "prev": 0.246,
+   "real": 0.176,
+   "n": 2729
+  },
+  {
+   "de": 0.3,
+   "ate": 0.5,
+   "prev": 0.392,
+   "real": 0.236,
+   "n": 3171
+  },
+  {
+   "de": 0.5,
+   "ate": 0.7,
+   "prev": 0.6,
+   "real": 0.374,
+   "n": 2371
+  },
+  {
+   "de": 0.7,
+   "ate": 1,
+   "prev": 0.855,
+   "real": 0.526,
+   "n": 3227
+  }
+ ],
+ "pesos": [
+  {
+   "sinal": "momento de 3 meses (anualizado)",
+   "peso": -1.574
+  },
+  {
+   "sinal": "variação de 12 meses",
+   "peso": -0.859
+  },
+  {
+   "sinal": "tendência de 3 anos (ao ano)",
+   "peso": 1.737
+  },
+  {
+   "sinal": "distância do pico de 3 anos",
+   "peso": -1.454
+  },
+  {
+   "sinal": "volatilidade",
+   "peso": 0.08
+  }
+ ],
+ "cidades": {
+  "Orlando": {
+   "p": 0.053,
+   "mes": "2026-11"
+  },
+  "Kissimmee": {
+   "p": 0.076,
+   "mes": "2026-11"
+  },
+  "Davenport": {
+   "p": 0.082,
+   "mes": "2026-11"
+  },
+  "Clermont": {
+   "p": 0.055,
+   "mes": "2026-11"
+  },
+  "Winter Garden": {
+   "p": 0.042,
+   "mes": "2026-11"
+  },
+  "St. Cloud": {
+   "p": 0.087,
+   "mes": "2026-11"
+  },
+  "Lakeland": {
+   "p": 0.056,
+   "mes": "2026-11"
+  },
+  "Haines City": {
+   "p": 0.078,
+   "mes": "2026-11"
+  },
+  "Poinciana": {
+   "p": 0.108,
+   "mes": "2026-11"
+  },
+  "Windermere": {
+   "p": 0.035,
+   "mes": "2026-11"
+  },
+  "Winter Haven": {
+   "p": 0.066,
+   "mes": "2026-11"
+  },
+  "Sanford": {
+   "p": 0.069,
+   "mes": "2026-11"
+  },
+  "Ocoee": {
+   "p": 0.043,
+   "mes": "2026-11"
+  },
+  "Apopka": {
+   "p": 0.048,
+   "mes": "2026-11"
+  },
+  "Groveland": {
+   "p": 0.073,
+   "mes": "2026-11"
+  }
+ }
+}
