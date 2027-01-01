@@ -1,22 +1,32 @@
-name: Mercado imobiliário (semanal)
+name: Mercado imobiliário | ACE autônomo (diário)
 on:
   schedule:
-    - cron: "23 10 * * 1"
+    - cron: "23 10 * * *"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: mercado
+  cancel-in-progress: false
 jobs:
   mercado:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Baixar dados públicos
-        run: mkdir -p mercado && python3 -I mercado.py mercado/mercado.json
-      - name: Teste no passado (chance de queda em 12 meses)
-        run: python3 -m pip install --quiet --user numpy && python3 backtest.py mercado/mercado.json
-      - name: Salvar
+      - name: Testar ACE interno sem rede
+        run: python3 -m unittest discover -s tests -v
+      - name: Coletar e validar dados imobiliários + relatório ACE
+        run: mkdir -p mercado && python3 -I ace_imoveis.py mercado/mercado.json mercado/ace_diario.json
+      - name: Backtest estatístico (somente segunda-feira)
+        shell: bash
+        run: |
+          if [ "$(date -u +%u)" = "1" ]; then
+            python3 -m pip install --quiet numpy
+            python3 backtest.py mercado/mercado.json
+          else
+            echo "Backtest mantido; próxima execução semanal"
+          fi
+      - name: Salvar somente resultados no GitHub
         env: { ROBO: Mercado }
         run: ./salvar.sh mercado
