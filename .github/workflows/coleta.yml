@@ -1,8 +1,10 @@
-name: Filas (a cada 5 minutos)
+name: Filas (histórico, a cada 5 minutos)
+# Cada execução mede por até 5h20. Os agendamentos seguidos deixam a próxima na fila,
+# e ela começa assim que a atual termina. Assim, atraso do GitHub não abre buraco.
 on:
   schedule:
-    - cron: "*/5 11-23 * * *"
-    - cron: "*/5 0-4 * * *"
+    - cron: "7,37 10-23 * * *"
+    - cron: "7,37 0-4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,11 +14,8 @@ concurrency:
 jobs:
   coleta:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: Medir filas
-        run: python3 -I coleta.py dados/espera.json dados/espera.json
-      - name: Salvar
-        env: { ROBO: Filas }
-        run: ./salvar.sh dados/espera.json
+      - name: Medir e gravar de hora em hora
+        run: python3 -I medir.py
