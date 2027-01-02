@@ -1,0 +1,23 @@
+name: Testes ACE imobiliario
+on:
+  pull_request:
+    paths:
+      - "ace_imoveis.py"
+      - "tests/**"
+      - ".github/workflows/ace-testes.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verificar sintaxe
+        run: python3 -m py_compile ace_imoveis.py
+      - name: Validar ACE offline
+        run: python3 -m unittest discover -s tests -v
